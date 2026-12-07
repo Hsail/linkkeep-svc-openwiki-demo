@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:d248e40d5e9c65a11874cb1a693cca5bb8009bbc6d46b2707c58cb45d5311963",
+  "claims": [
+    {
+      "id": "claim_36eefe47def2437d911bb1301ad3c44e",
+      "statement": "The three test modules test_core.py, test_api.py, and test_sync.py each cover one domain (core, api, sync) and there are no CLI subcommand-level tests.",
+      "evidence": [
+        {
+          "resource": "repo://linkkeep/cli/commands.py",
+          "version": "repo-file-v1:sha256:33e44b4129a7e6755528b0dcf5852d2334dfc7db946c5a84786105e238cc43d5"
+        },
+        {
+          "resource": "repo://tests/test_api.py",
+          "version": "repo-file-v1:sha256:a3abadb02655d7d37b5a7001dfb5529cff76b713f88e2a36768fd6d98a67149a"
+        },
+        {
+          "resource": "repo://tests/test_core.py",
+          "version": "repo-file-v1:sha256:a936e3e368797e2290df3ffdb87faa7e77af8ca1f5d7b2aec98969344481bfd3"
+        },
+        {
+          "resource": "repo://tests/test_sync.py",
+          "version": "repo-file-v1:sha256:28194ce06152994e43779cfb10536060adb2e7650cfa737bee4a52f04a473b39"
+        }
+      ]
+    },
+    {
+      "id": "claim_9c68bd9e747b4262af49a3011cde5c57",
+      "statement": "Core and sync tests isolate via _tmp_store(), which builds a Store pointed at a tempdir bookmarks.json using tempfile.mkdtemp so no real ~/.linkkeep is touched.",
+      "evidence": [
+        {
+          "resource": "repo://linkkeep/core/store.py#L17-L19",
+          "version": "repo-lines-v1:sha256:5495cba8347a2d8f73482cb56899456b3cd4976e16382a1ae6aef3cedc06669c:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmZjOTM0MDg4ZjI2NjdiYmEzZWI5NzMzMDk1NjJmMWUxZTBiYzJjY2VkYWJjMTM3OWM5NmYwODUyNzU3OTAxMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTA4ZTRkZjY1OWYxM2ZlNmJjZWQxZGNkOGEzZjk5OTlmNzBlM2I2YjM0MzJhNjFjODRhMTNhYWQ5MWJmNzNkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjM1OGU5N2Q3NGFhOTlhNzAwM2VjYjA2ZGFmN2VhNzMxZjM3NWEwNGE5YzIzZDFlNWIwMzYxNjFiNTRiY2NkMSJ9"
+        },
+        {
+          "resource": "repo://tests/test_core.py#L10-L13",
+          "version": "repo-lines-v1:sha256:76890ccffd7cd9895b59e245f69de718dd4da667d3c4b06e2d6bf1a7cdf43b98:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2I5ZWM4YjM2N2VmMjRhZGIwZTY3NjI4M2IxZjQ5MmVjY2UzMTQ5MGE0YmU1OTk1YzczYzE5YzdhM2E2MDFiYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTg4OWYyNTI5YWJhODMyMGZlOTE5NThmYjA1ZWJhZWVkYjQxZGI2NmQxNDc3YzgzOGQ2MzBjMmMzN2MzYmUyOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzg1MjZlMTJhNDhlZGU2ZDkxMTQyMmNjNDU0NzRhOWZiNTFmNGQ3MmVkODVlYWM3NTMzOThkNjMyZmM3NTM1ZSJ9"
+        },
+        {
+          "resource": "repo://tests/test_sync.py#L12-L14",
+          "version": "repo-lines-v1:sha256:734393b88d0301546ea282ae3da4780aa6cceac1ebf82254fbd7efcdf849ce34:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWYzMWMzNmVlYjQ3ZmUzNWI4MzFiN2MyZmU0MDVmYjRiOTAzNTczNTk0NTFjMWM5NzhhZmRkNTI5NWE1ODllNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWIzZWVlMzBmNTkyNjY4ZjRhYmVlMmZlNDgwNDFiYzZkOTczNWE1NGFiNzVlNWMwYzM0NjZhNWY3ODk3NGY5MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmE3OGRlNzlhNWM0MTUxOTY1YzY2YTZiMWI0ZmViZDBkZmNjNjJkNmIxZTYzOTZlNjk3NTg4YjBlZWM1ZTUxZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5c29e2ade4c14540bbefd43aadca9a1b",
+      "statement": "API tests isolate by overwriting deps._store_singleton with a tempdir Store before constructing TestClient; reset_store_singleton() exists as the cleaner alternative but is unused by the suite.",
+      "evidence": [
+        {
+          "resource": "repo://linkkeep/api/deps.py#L5-L18",
+          "version": "repo-lines-v1:sha256:4d0f6c86ae234887881bd6da0ffedd65eeb112de7c349c55766736a9018dc855:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjODBhMjM3ZTc4MGY2OTgyNGIzZGU2MzBjN2I5ZjVmN2JjNGJhMGM5NzIzYTQ0NDRmODVmMzI2OTk1MjM1OTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE4MzczNjMxYzMxODNkZTUyZTliODgwODk0ODE5NWViNGVhYjYwZThhNzg3ODU4OTRhOTk4ZjhkMzM0YzIzYjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://tests/test_api.py#L11-L15",
+          "version": "repo-lines-v1:sha256:1fadd888e4b026d152a99fb0fb7420ba0f386dde8418987cfe7d96bfa86e03fd:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDQyMDBkZTZhZjg4NTBmOGRjMzY0NTVmZjMwM2FiNjdmOTk4NjYxZDQ3OTlmZWU5YTJkMTA5ZDUyMjZjZDE0NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTMyZDg3M2RjZmY1MThiZmE2OWVkM2FjM2YxNGUxOWE0NTBiYzQ5OGM5MDhjODk1ODAxN2FjMmJlNzNmODQ2NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjY3MTZiYWQ5MjMyNjNhNTlkYmU0N2YwMzU5MmZkZWMyOWM2M2JmMGM3NTY0MjZmNTcwMDNlZDViZTNjYTQ5YiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2c3bf3dde91249608d7738bb4db8dd86",
+      "statement": "Store.next_id returns max(existing ids, default 0) + 1, so IDs increment from the historical max and are never reused.",
+      "evidence": [
+        {
+          "resource": "repo://linkkeep/core/store.py#L29-L30",
+          "version": "repo-lines-v1:sha256:af7d460d0327f2d4572aa30803e521fcf048bf1effa579d1e099b30f78b60ee8:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjA0YmUxZGNlYzEzZGQyMTlmOTg4NWVkNTgyY2MwNzIwZWJhNzU1ZTIwNzEzYzZkMjVjYWEzMDE2M2IyNjYxZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzFiMTU4YWMyMjA4ZmQyM2EwMmRlMzg2ZmU2Y2E2MDViNGEwOGM0NWYyMTgwNWNhNTE5YmJiZDk4Mjc1NGFkMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmFlZjdiZDFhMjlhZjE3NmRkNzk3NmY5NzYxOTdhZjBlNDI1OWMwNGFlMWM1ZDY2NDY0ODE2NzFlODhhMzRjZSJ9"
+        },
+        {
+          "resource": "repo://tests/test_core.py#L25-L30",
+          "version": "repo-lines-v1:sha256:7101213d71f37eaa421e453d0cc0eb7f3c197e69b5ed8ddee28a7029ace0e5bd:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2E4Y2NkOTgxMWUzZmRhMGJlOWE0NDYwOTFiNWUyOGVkZDdlOWI0ZjAzMmYyZGUzZDI5NGY3OTg2YzkzZDUxYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2VlYTg2MjhiOTZkZmE2NWQwN2JlYmExYmUyNWYzMDMxOWNlYmVjZjM3MmRjYWU1ZmY2YmZmNDQ2MTM3OTMzMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTMxMjQ2MGI3MjFmMTczYmNmZDUwZGZlNjc3NTUzN2U5ZGM3NTRlMGNkNWM3YzMyYTdiMzI0YTg2NTRhNTJhMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7de0b4fb6ce44157ab98966455638764",
+      "statement": "normalize_tag strips whitespace then lowercases; tag_counts normalizes each tag before counting so mixed-case tags collapse.",
+      "evidence": [
+        {
+          "resource": "repo://linkkeep/core/tags.py#L10-L12",
+          "version": "repo-lines-v1:sha256:f7b8abb4397419fbaf58dfc46e3563445c445a224fbf3c345e0b9ef37a82aee8:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmUxNzYzNzU3MWQzMTdmN2U2MTgzYzViNmZhNGMzMWQ0NjkyZTJmZWE3ZWZiYzJjZjM1NjcyYzc0YzM1NjhkMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzFjMzRiY2M1ZjYwZmIwNDBkMTQ4MGYxMTljZDE3YjM2ZDI4Zjc5YjU2ZDEwMDA4NjZiNjk5MWE5ZTFhYjc4NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2I1MDdiMjc3NWE0MDlkYmI0ZjIzODNmMjMxOWE3ZWM3YmNkMTMzZjYzMTU3Nzg4ODk2MWY2ZDcyZDRkNDI1ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDY1NjA3ZjIxZjUxZDg5MWIyYjVhNjI2YTA2MzQ3NTlmZmRiZTUyNzAzMmY3NmJmNDUxNDdmYmUxMTFhMTQxOCJ9"
+        },
+        {
+          "resource": "repo://linkkeep/core/tags.py#L18-L24",
+          "version": "repo-lines-v1:sha256:ff8583783db4d9c701b63c2909a50be675e824befb1bdd958b25e9d404300876:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2M0ODdmYjZmMTNhYTY4Mjg5MDM2ZmE0OTEzNmYxZjU0NzI5NTEwOWRiN2M1ZGZkNDg2ZGE3OThmMGRlYmE4ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjAyZDBlYzgxODdmN2Q1NGUxMWQwOTY0MWJiODdiMDYyODU1ZDJlNDFiYTliMDA4ZmYxZjMwMDc2Yjc5M2RkOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmJmYzljMGM1NWJhMTJkODQ2MzMzYzFkNDdiYjZmYTk2MmYwNGRmODI2MzMyZTBlY2E4YzlkZjhiZDQxNzY1NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODk2OTNiMzQ4OWUyYjc1ZGFhNWE3NTllYTg5MDU1Nzc5MmRkYTEyNzM0MWJiMTE2NjYwNDBiZjRjYmM5ZWY4OCJ9"
+        },
+        {
+          "resource": "repo://tests/test_core.py#L48-L57",
+          "version": "repo-lines-v1:sha256:43da3e048847c05069d98fea82d7466a9d9b77c541db05f31e70a6ba4c85efe3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmMjMyMTYzNjI0ZWUxOWE5ZTk0ZDM0M2RmZGJmNTZkNDQwY2NmM2JjNzM1Yzk4ZTRmZWI1NzZjYmVmZGVhNGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyYzIxYmRiZmM0MzYzOTc0ODAyZWFhYmE0YzVjM2ZiY2UwY2VlZWQzZDI5MDg5NzdlOWU3ZTRlNWVmNDYzN2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVkNTQyZTc3ZTI3MjJiMTQ1ZmFiNWQ1YmIzY2JmYWNjNGU3ZGZmODI5ODFhZGNlMGViYWNlZTZjOTgyYTBkODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM0Yjg5YzY5Yzc0ZTg4YjkwYjBjMzRiODE2NzJlMmU4YWRkYjUwZjQ2ZmMzNzBkMmFmNmM2MDNmMzFkNzkwMGEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_24842170a070403ca2222264131e9346",
+      "statement": "tag_overlap applies case-insensitive AND semantics, counting bookmarks whose normalized tag set contains both normalized input tags.",
+      "evidence": [
+        {
+          "resource": "repo://linkkeep/core/tags.py#L42-L51",
+          "version": "repo-lines-v1:sha256:846afb7b046d33faf24a9e15539dfb91f05dafc5b4101a93084937ba61be94d4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkYjIwMzA4MWQ4OTc4MWNkMGFmYjRjYzk5OWE3OGY1ODMzZTA5ZjNlMjgyMGI2MDFkNjQ1MDFjYWQ1ZTI4NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcwNDI2OTBmMTZkZTExYmJhZGUwODdlOWE0NzUyMDI2Yjg3OWU1OTQ5ZDE1ZDY4MjFlN2QxOGRlYzg3M2U3ODIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjljYzdjYWUwZjJkNjhiOWU2YmZjZDU4YjFjMDJiMGFjZmY2YzU1NGFkNTViMWMzNGI4ZTQzZGZhNTlhYjM4NzAifQ"
+        },
+        {
+          "resource": "repo://tests/test_core.py#L59-L70",
+          "version": "repo-lines-v1:sha256:f6dae8b29a45e23d80ee104f14c111aee50508b5d8d94e2953cf9305edec8bb1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwZGI1NTJjZGY2MjAxZGNkYWZjZWE3ZmEzNGMzYzhmY2U2MTkxZWJiZDkzYmE5OTJlZmVmYjg2MDcyNTc5ODEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhZjlkYmRhMmU2ZjM5YjcxYTY5MmQ4YjYwY2JhMzg3NTNhZjliMWJkYTAyODk4NzM2YjFiMGU0NjI3YmNhZTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNmMWQzNWQ1NzY2NTg3MGZmNDM5MDUyNmNiOTM5ZTY5NDdmNjgyMTI4N2FmZjc1YmRjYzFjODM5YjI2YTk1ODYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU4YmUwNDg4NjMxZmQzYTQxY2U3OTg3ODRmNTM1MTg1MzgwMGIyNTlkOTQ4ODUxYjU3NjU5Yjc5NjI0NTUzOTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2c5640a7727a4c6cb205c00b0cb4dc1b",
+      "statement": "normalize_url strips, drops one trailing slash, and lowercases scheme+host; dedup_by_url is existing-wins, discarding incoming duplicates rather than overwriting existing bookmarks, and also de-duplicates within the incoming batch.",
+      "evidence": [
+        {
+          "resource": "repo://linkkeep/sync/dedup.py#L15-L26",
+          "version": "repo-lines-v1:sha256:b129cd369d897b99c1407351f96b01eba913e5826595a7f385feb6bbd99f2f8f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5YjZiNzFkMGZiMTZhN2Y2ZmFlM2I3NDQyYWY3OGJmMDg5YzBhOTFiMmFhYTJmNjkzZmYxYTUyY2QyZGJiZmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2YWQwNTJjNDRiOTUzZjBkODMyODZhMmRkZGVjMjE4NWU3ZjE4OWRiMGU0ZjUwMmM2ZjA2ZjM0NzU4NDU0YTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQzODllOWQzYmNlMzkwNWM2ZTUzOTFhODdkZTljMWQyMTFmMzVlMjYzOWU4OTc5N2VkMzQ0ZjYzMTg3YzNhYWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM3MWMwZjY2NzVhYTVmOGM4M2FlYTRlYTRkMmM3M2M2YmE5MTQwNmU4ZjdhNjMzZmQ2OWExYTVjOWFiNjVjNTEifQ"
+        },
+        {
+          "resource": "repo://linkkeep/sync/dedup.py#L7-L12",
+          "version": "repo-lines-v1:sha256:9b8ff4493e7635b0a45593d4b988fc67ee108fcf80552f62d9f670e4beb2221b:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjJiZGFmNzg0YTU1YmU4NzUwZTM5OTVhY2VkMjgxM2RhY2MyNDg3ZGY5ZjdkY2ZjOWY0ODM2NzQ0YzdlMGNlMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmJjYjQ3MDk1ZmQ1Yzc0Mzc5M2Y1NzdjOTkxNmY3MzZmN2Y2MmJhMjBmMDc5NGU0ODg1MDM2ZWE0N2MzNjFhZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWYxYTAwZDkyZTBmYjgxZmI2YzVjMGFjNmVjZTVlMDU0M2Q3NzgwOWIzOTNkOWIyOGI1NDg4NjljNDM0N2QxNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzkxMDRmNDBjNWJiMDUxMjMwZDgyODNhNjk5NGRhMzhmODFhMDIyZjU3ZjU2YTc2MTg1OWI0NmIyODdhYWQzNiJ9"
+        },
+        {
+          "resource": "repo://tests/test_sync.py#L11-L17",
+          "version": "repo-lines-v1:sha256:e16cd0f4f9ab3c2893698e6138d562429f04e06ec4733601106b1881e9f4c225:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmUwZGYxYmI2OTM1YjdhODJmMzc0ZWU5ODk5YTJkZDI5YWM3OTFlMjk2Yjk3ZWM1YWNkMjJiNDY3MjU4OTBhMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTU3MThkOTA3NGRiYjdhNGI3N2U5NGM0OTliMjAyY2ZlMTk5NWQ5OTFmOTY2OGUyNjZjOGEwYTAxNTY3NzdjNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmIxZTUyNDEwZTYyMzQ2ZDVlNmUzMzBjMGNiMWM3MmRhMzNlNTFlZDAzZTYwODdjZjRkZTk1YWNjN2E2YzRlZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1739a67cbb5c41658073099be553c21d",
+      "statement": "import_from_json discards incoming IDs and reassigns them sequentially starting from store.next_id(existing), merging only the deduped fresh bookmarks.",
+      "evidence": [
+        {
+          "resource": "repo://linkkeep/sync/importer.py#L18-L28",
+          "version": "repo-lines-v1:sha256:7d7ffd7b882f8ed8a82f38c906446965882aa1061d1141c0c6b025a949348309:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiY2M4OGM3MmE5OGY5NjQxYjgxODBhYTNjOTJjZmY1MDkzMDliZjQyNGJkOGQ0ZmNmZTYzNTUxYjAyYjM5Y2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwZjRkMGM5OTlmNzUxMTNhZWQ5ZDczODhmYWQ0NjlkODAyNjY4MDM0NDU2NThmYTdlYzIzMmJlMWQwZDRmNjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlZjIzZjAxMmE1ZTkwNDk3MTUyMmFjYTBjYWY0MTY2MDM1MWNmYjg3MDI5NTdmNmY3YTRhMjlmZGU2MmY2NDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE0MDE3N2RkYzJlMGIxMjdjMDAwYTEyNzJiNjNjNTczZTEyNTYxNjRmMTEyYzJjNzI4ZDA5ZGJlNGU2NDI4NWMifQ"
+        },
+        {
+          "resource": "repo://tests/test_sync.py#L43-L57",
+          "version": "repo-lines-v1:sha256:cfc948ba7d4cca0b61c4fad8b15e2a409c195b1e19e21079242ab6a105b0fc2b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlMjhkNTZjM2JlMzliNTg2ZWU4ZjE2NWFmNTQ0Mzk1Y2I1NDJiMDZlYTZkMThlNTE1NjBhM2VjZGNmNGQ1MDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE0MTcxMDEyMTYwMjc3ZDdjMDkwYzJjNDc5NDFlOWQ0NTkzMDQyNDZkZDAwMWM1M2IxYjgzZTRjODIyZjUzNzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA2ODlkNTEzMWU5MmIxZjVlNDhkNWFhYmZhNzQ2Y2Y4ZDg0MGVkZjBkZjg0ZDZiZmU4ZjExNDI4ODA5MGI4ZmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4bed29b1a1d145b2860f0809e2edefcf",
+      "statement": "The delete endpoint returns 404 when store.remove returns False, matching the core Store.remove False return for a missing id.",
+      "evidence": [
+        {
+          "resource": "repo://linkkeep/api/routes.py#L25-L29",
+          "version": "repo-lines-v1:sha256:86cd04db0b942e549dfc82caf913aad06f1ce3345c701efe26525709d77b8479:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTU5ZTI3OWIxYTdhNzhiNWNlMDUyYmJhNTE5NjQ0ZThhOWY3YzdkYjUxMjQwY2FhY2FlYjg0MzQ5MThmYWRkZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzAxNjAxOTBmOGI4ZDhjZmZlN2U3YTI1M2ZhMWI3MTI4ODAxMWVjNzIxMDliNThjMGY5YTJkMjMzZDNkMDEwMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDM4ZWRjZDkzYjllMDA1NDZjODk1Y2JhOGJlMTM3MDQ5ZTU3MDc3YjNhMmJlNGM2MTFhZTIyMzJlMmVlZDI5ZSJ9"
+        },
+        {
+          "resource": "repo://linkkeep/core/store.py#L32-L37",
+          "version": "repo-lines-v1:sha256:c38542ae6dcd414754f23f400b58f575fb6f5143ab3006f5eea28a3c5a6c0bca:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDZjYWViYjg0ZGI0Njk4NWViNDkyNzM5MDA2YTg0OGZkNmViYzQwNjM1MTFhNDMyMDAzYjFmMDJhM2FkYzE0MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTAzM2RhYzY4NjkzODFjN2VmNmU1NGFhZGQ2ZDZjZWI0ZGVjZGNkMWVjM2Q0YWRiNDYxNWM0Y2E0YzkzZTE1YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTYzYjhmYzE2M2NmYjlkYTc2MzA3ZjdhMzYxOWE2YzM3ZjQxOWNjY2YyNzg5OWU4Y2RkNDZkNTJjNjg5MDQwNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDkxZTQzM2MwOTkwNWI3MmUzNDU0ZTk5MDIzN2Y1YjZmNWFlZDNjMDJhYzM2MGU3YjMxMjk5OTdiY2NjMGU5NSJ9"
+        },
+        {
+          "resource": "repo://tests/test_api.py#L31-L35",
+          "version": "repo-lines-v1:sha256:eceba63ca2dd2b4d88a6363654a4c70be1ba09daef3a899cc458f10ae0947924:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGRkYTA3N2E0Mjg1YzBkNGYyZTQ0M2MzN2Q4NjNiYmYzZWM4NzlmY2IwNTBjMjJiNmU3YWJkNjY4ZGZmMjk1OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGVlZjNjZGFmMzdkZTM1ODU2YjViNjc1NTIzZjU4YmY1OGQzMDIyYzI0NWViMWY0NzU0Mzg0Mzg3NjA0N2VjYSJ9"
+        },
+        {
+          "resource": "repo://tests/test_core.py#L32-L37",
+          "version": "repo-lines-v1:sha256:1736b7edd3970938294072c21e2d8a022b7765b6a4e3b72cf12e08ab7847bd07:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTY2MDRiMGRjNGVjMGJjM2MzYmVmNGYzNGM5N2E1NjVkZGU2MGFmNjI3MGJhNWNhZDJlNmEzOTM4MmM3MzhiMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzE5ZjYzZjY3N2Q5MjZiZmMyOTkyYzcwZWE2MGI4MDI1NzVlZWQxODFhZThiNDZlNzQxNjIwYmRhZDQwY2QzMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWIxZGRlM2NlNmNjNThhZGI0ODQ4NDZhYTg4YmIxZTMxYTk1ZGJkNjgyYjJiZjRhNTg5ODVlYzA1NTUyZjBhNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjYwMTExNDJhOGRlMzk4NjMxZjAzNzZjNjY1ODU0ODdkZWVkMzJmZWI2NjAwYWY0ZDhhMmQ5ZDEyZWQ0ODMzMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4d92263d93e84cc9882453887dffd422",
+      "statement": "test_api drives the REST surface through FastAPI TestClient, covering health, create+list, delete 404, and the /bookmarks/tags tag-counts endpoint.",
+      "evidence": [
+        {
+          "resource": "repo://linkkeep/api/routes.py",
+          "version": "repo-file-v1:sha256:32defd2153a62400993832b0052b5059c493a88eefa4938af297931047701e87"
+        },
+        {
+          "resource": "repo://tests/test_api.py#L17-L51",
+          "version": "repo-lines-v1:sha256:da7db34cf871dfd48b4af6d4f7f3a5c4d382f189661db936b49654fe8bd89a28:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwZGI1NTJjZGY2MjAxZGNkYWZjZWE3ZmEzNGMzYzhmY2U2MTkxZWJiZDkzYmE5OTJlZmVmYjg2MDcyNTc5ODEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZkYTI3YjAyYWEzMDk1MDI3NjNlN2Q5YjYzYzU5MTE1ZjZjZWQ5YmZlZjFjMWFjNmFjN2U5NzM1ZmU4N2RhZDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5020ea6d315344e795f7f766091e9aa5",
+      "statement": "test_sync covers normalize_url, dedup_by_url existing-wins, export to JSON round-trip, export to Markdown grouped by tag, and import merge with dedup and ID reassignment.",
+      "evidence": [
+        {
+          "resource": "repo://linkkeep/sync/exporter.py",
+          "version": "repo-file-v1:sha256:4f5ab9e94984586962d8e7483eb414c2004aa71e9e4f4de459ab9d6b2e7a0545"
+        },
+        {
+          "resource": "repo://tests/test_sync.py#L11-L57",
+          "version": "repo-lines-v1:sha256:7097ca21b94150a285f722f51003c01685664a0980bd7d28d6fc3d713b11fb70:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlMjhkNTZjM2JlMzliNTg2ZWU4ZjE2NWFmNTQ0Mzk1Y2I1NDJiMDZlYTZkMThlNTE1NjBhM2VjZGNmNGQ1MDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE1NzE4ZDkwNzRkYmI3YTRiNzdlOTRjNDk5YjIwMmNmZTE5OTVkOTkxZjk2NjhlMjY2YzhhMGEwMTU2Nzc3YzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA2ODlkNTEzMWU5MmIxZjVlNDhkNWFhYmZhNzQ2Y2Y4ZDg0MGVkZjBkZjg0ZDZiZmU4ZjExNDI4ODA5MGI4ZmEifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-07T21:19:46.663Z"
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:ce60875e2ed238bb8099c5c4053bba0d4b7f7629bdcb07af771bf0fc4ff69b24",
+  "claims": [
+    {
+      "id": "claim_cc9735795c834ee3ab9e639cfedef611",
+      "statement": "linkkeep-svc is a Python 3.9+ multi-domain bookmark management service split into four packages — core (data model + Store JSON persistence + tag stats), api (FastAPI REST), cli (argparse), and sync (export/import/dedup) — where api, cli, and sync all depend on core for the shared Bookmark dataclass and Store, and cli additionally depends on sync for its export/import subcommands.",
+      "evidence": [
+        {
+          "resource": "repo://linkkeep/__init__.py",
+          "version": "repo-file-v1:sha256:937c1b6879557540d993e6a4b5316f763e7c4538cebac82fcc4a722aa142c73e"
+        },
+        {
+          "resource": "repo://linkkeep/cli/commands.py",
+          "version": "repo-file-v1:sha256:33e44b4129a7e6755528b0dcf5852d2334dfc7db946c5a84786105e238cc43d5"
+        },
+        {
+          "resource": "repo://pyproject.toml",
+          "version": "repo-file-v1:sha256:b84c30236f82026114e64ba469febfb342dfd9a34aafac3293117aff7d8d655c"
+        }
+      ]
+    },
+    {
+      "id": "claim_6c091e3d2643400f94b2a3702cd37c33",
+      "statement": "build_parser() in linkkeep/cli/main.py registers exactly seven CLI subcommands: add, list, remove, count, export, import, and tag-overlap. README.md lists only six (add/list/remove/count/export/import) and is stale for tag-overlap. A cmd_top_tags handler exists in commands.py but top-tags is not registered as a subparser, making it unreachable from the CLI.",
+      "evidence": [
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:f939ee203bc718bc50b50c04843a0cbac3444560b93ce268fd6617002510f0da"
+        },
+        {
+          "resource": "repo://linkkeep/cli/commands.py#L45-L48",
+          "version": "repo-lines-v1:sha256:52c5cedc3d020417cab691970ab62a2545fa8f13a9a5532ec8a65866cf1b2d6a:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTQxMzMyOThjNjg2ZDc3NjA1YTg5YWMwYzAxYzRiZTllOTRjZDYxZjI2MWUwNzdmMjJmMDBmMGI1YzdkY2E4MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTljNzE0OTdjZmM4MmU2ZmUwZmZmZjBiMDYyMzY1ZWY0OTcxNTM4OGE2NTQ3Yjk3YTEzMDBmN2VlYTI4ZjAyZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjEzZmI3NWM5MzMyMjM0ZjU4Yzc5NTllNDU5MDUzZGYzNmEyZGY5MjYxMjQ3NzNkODAzYWE5YmUyMjM5NjM2MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTYzMjRiNWFhY2I1ODhhNTE4NWUzN2M4YzNiMmY5Y2JmNWExNzQyZGU4ODNhYmE5ZWJkYjVmZmNiM2I5ZTlkNCJ9"
+        },
+        {
+          "resource": "repo://linkkeep/cli/main.py#L10-L44",
+          "version": "repo-lines-v1:sha256:3b32af224e0f67b9aa552e0a55b9c84d4260c7e725c01050d9255be535e22056:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmOTlkNDBhNjAyMDQ4ZDE2MGM5YzdiM2E1NjhmYjYzYjdjMzkyZjE0OTI0ZDMzNWM0MWMxZjZjOGY3MmI0ODIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJjMmI4MjIwMWViZjBlOGQ2NTEyOTY3ZGNlYWZhN2YwY2FkNzU1OTM1M2EzZmFmMTFmZDk1Mzc4YTY3ZTFmMDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlkZGM4OTM3NTAxN2YxODU1OWFmNDA4Njc2MzUyZDYyYWI0MDY1ODQxM2JhMTAyZWM1MmNmYTlkNjVkMWJjOTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_32bbb78cea1a4212825a13d13e6e7f0b",
+      "statement": "Store resolves its data directory via _home() in linkkeep/core/store.py, which reads the LINKKEEP_HOME env var and falls back to Path.home()/.linkkeep, storing bookmarks as a JSON array at bookmarks.json. Every Store operation is a full load→modify→save cycle with no in-memory cache, and next_id returns max(existing ids)+1 (or 1 when empty).",
+      "evidence": [
+        {
+          "resource": "repo://linkkeep/core/store.py#L10-L13",
+          "version": "repo-lines-v1:sha256:d83be45b70d248ef1987222c94e07e144b231c3d92042ef76d571244410985a3:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdmODNkODkwNmFlNmExMjFjZDUxMDM2NzZjMzE0OTIyNWZkODMxZmQ0YTBiOGI3MGI2ODkyM2U1NTU3NzdmYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2I1MDdiMjc3NWE0MDlkYmI0ZjIzODNmMjMxOWE3ZWM3YmNkMTMzZjYzMTU3Nzg4ODk2MWY2ZDcyZDRkNDI1ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTA4ZTRkZjY1OWYxM2ZlNmJjZWQxZGNkOGEzZjk5OTlmNzBlM2I2YjM0MzJhNjFjODRhMTNhYWQ5MWJmNzNkOCJ9"
+        },
+        {
+          "resource": "repo://linkkeep/core/store.py#L39-L42",
+          "version": "repo-lines-v1:sha256:b8a65602063d2412b62228966f5dcc903c0f9a1617ca544f4e1f656582ef1e04:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTZmN2EyZWVlZjA1OWQ3NmNiYTU0OGExMjM1Yzg4NDhmMThkZTBkOTllZTIxNTU0ZDgwYTE5NDhjZTFiOTYwMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDdiNTc3OTM1MWRiMWQxZDdiODY1YzllMTAxYjg5NzExMWI2ZmMzNzNjNDE3ZjczYzRmMDg0OTljMDVkMjczNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_57a7bfba85de41afaa990cd469a4fb59",
+      "statement": "The REST API exposes GET /health (defined in linkkeep/api/app.py) plus /bookmarks CRUD and GET /bookmarks/tags (defined in linkkeep/api/routes.py with prefix /bookmarks): GET /bookmarks with optional ?tag= filter, POST /bookmarks (201), DELETE /bookmarks/{id} (204 or 404), and GET /bookmarks/tags. The ?tag= filter uses Bookmark.matches_tag() case-sensitively with no normalization.",
+      "evidence": [
+        {
+          "resource": "repo://linkkeep/api/app.py#L1-L12",
+          "version": "repo-lines-v1:sha256:789b050cf7efcb299601dbe1e7024e9e350e4d76a4acd12edc5bde37c5178599:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2MzgyZWViNjdkOTYzY2I1OTk4ZjlmYzhkNjg4NTYxOGQ2Njg1NzgyMDkxOTA0OGE0NjYzZTllNTEzMTIwYTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlNjRlZDZhZjhkM2RlYzcwNzEyMjk1OTY1ZDJjN2I3NTMzNDU1MTEyNmU2ZmYzNmFjYzU4ZTJmMTdlMGVhMDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://linkkeep/api/routes.py#L1-L37",
+          "version": "repo-lines-v1:sha256:32defd2153a62400993832b0052b5059c493a88eefa4938af297931047701e87:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4ODY0NzM3N2E5ZWIxZDZmNjcxMTcwODYzMDE4MWIyY2M3NjVkYmE4NzIyOGQ3ZGFmMzY0YzAwNmY5ZjEyYTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhZTQ1YTZhNzJjYjYxOTY3ZjQwNTI0ZDU1MzE3NDQ2ZDE5ZDhkN2U4MzVjZTQ0NjBkMWJiOGFiOWY3ZmFhNDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d262c5b4accb4f4f80d85f84a817e6f9",
+      "statement": "The OpenWiki CI workflow in .github/workflows/openwiki-update.yml runs weekly on cron '0 8 * * 1' (Monday 08:00 UTC) plus workflow_dispatch, installs OpenWiki via npm, runs 'openwiki code --update --print', and opens a PR on branch openwiki/update. It uses secrets.GH_PAT_WITH_WORKFLOW_SCOPE for checkout and PR creation (because the default GITHUB_TOKEN cannot modify workflow files), and the workflow file is excluded from add-paths so its runner self-rewrite is not committed.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L39-L78",
+          "version": "repo-lines-v1:sha256:3c606671fca3badd881734018fa35034abeea50775980c5933f952f7c1fd3031:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2Y2UwYjBkM2IzODEyMmJjMjc1MTVhOGQ5Njk2MTVkOWUxMGUyODA2NDRmNzYxMjIxZDA0NDc5YWQyNTM5M2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0Nzc5NmQzMTczMmZiY2U4OTk4YTJmN2U3YjFiYjk3NTVjMjNlNTg1MDMyMGI5MDkzN2Q4MmMzZmQwZTYyYTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIzZjNiODgwMmIzMTBmZjJhZGQwMDI2YjgyZWUyZTllNTcxNTkxMmVhZjA4MWFmODZjZTExMGRkNjQyZmMxYTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L7-L9",
+          "version": "repo-lines-v1:sha256:425fccdfd15469f46b0974506c9a2418dda601d00eeb2978958130f34a679cd8:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWFjYzc5ZDA1NjkxNDFiMjQ3M2ExNjU0ZWUxMjQxN2M3NjJjOGU1YjU0MzZhODlkNjkyYzA1MGM5YzdhZWFhNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzUyNjI0N2VkZTAwNmU5YmRhYjljNjg1MDcyODQyNWQxYjQxNjZjYWY1Y2FjNTBjZjA5NTVjNDRkMjRjMWE4ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjViZjU4MGM3N2I4MzBmNTBmYWI3MzRhYWQxYzc2MzM3YjZmZjY2OThmODc4MTQ2ZGQyZWI2YmE3NWVjMzUwOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTZmN2QzN2ZiMjk3Mzk5ZmVhMmE1Y2VmMWNjNDAyOGM4OTk3OWE5MDUwYTkyODU2ZjBkOTZlMWMxOGJhMTlhNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c6df10ca573140728c9f2843ac1d9212",
+      "statement": "The OpenWiki CI inference is configured for OpenRouter with model id z-ai/glm-5.2 via OPENWIKI_PROVIDER=openrouter and secrets.OPENROUTER_API_KEY; the LangSmith tracing variables (LANGSMITH_API_KEY, LANGCHAIN_PROJECT, LANGCHAIN_TRACING_V2) are not set in this repo, so tracing is disabled without affecting the run.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L40-L52",
+          "version": "repo-lines-v1:sha256:f70b62560121112a03705aeb6fdec980503e0efec30899277670709f16101899:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkZWRlNGJlYzRjZGRiYWJkMzMzNzRiMTJlMWJmNzY3ZDY5YjQ4MzBiM2U3YzA3NTkwYjIzNGU2M2IwMTQ5MzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkMGRkMjhkODkwNzhkNjlhNjkxMzVmOGI4ODM3MWIwMTYyNjFmNTI0NWNkZDc3OTBmZjYxZTBlM2QwZGY1MDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUwNDc3YWE5MmUzODQ5YzFlNGM4ZTA2MWE1YTM5YjNiYzA2Y2Q1N2MxNGYxZGJkZTBlYTI5MTExMDVlYTBkN2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjczOTUxOTc1ZGY0YzVmNTQ1OTczNWRjNTgyMzI2MmEwNWYwNjc3NWQ0NjQwNWY2OWM3YWYwYWM2ZmI2MTllMjMifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-07T21:19:46.663Z"
+  }
+}

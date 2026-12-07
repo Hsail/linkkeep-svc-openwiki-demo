@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "pages": {
+    "/openwiki/architecture.md": {
+      "pageVersion": "sha256:654622ee0064e65d297cbfd01dc789c3e1d5672cf1eeb13b76a86962f12be5e5",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "0a7f19e2-bba6-4d7e-a3e0-2907773067ac",
+      "gitHead": "1fe92ff7c88e132360a452d04395491d30ea3939",
+      "sourceFingerprint": "sha256:b9d5be03b5b798ce889b1ec8517721118b5633d7da99bac06878f6e5a83b1a98"
+    },
+    "/openwiki/domain-guide.md": {
+      "pageVersion": "sha256:837f5807b15a3e96dbfca702572c176f34e034dacee670ae771e6d3614b2a6dd",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "0a7f19e2-bba6-4d7e-a3e0-2907773067ac",
+      "gitHead": "1fe92ff7c88e132360a452d04395491d30ea3939",
+      "sourceFingerprint": "sha256:b9d5be03b5b798ce889b1ec8517721118b5633d7da99bac06878f6e5a83b1a98"
+    },
+    "/openwiki/quickstart.md": {
+      "pageVersion": "sha256:ce60875e2ed238bb8099c5c4053bba0d4b7f7629bdcb07af771bf0fc4ff69b24",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "0a7f19e2-bba6-4d7e-a3e0-2907773067ac",
+      "gitHead": "1fe92ff7c88e132360a452d04395491d30ea3939",
+      "sourceFingerprint": "sha256:b9d5be03b5b798ce889b1ec8517721118b5633d7da99bac06878f6e5a83b1a98"
+    },
+    "/openwiki/testing.md": {
+      "pageVersion": "sha256:d248e40d5e9c65a11874cb1a693cca5bb8009bbc6d46b2707c58cb45d5311963",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "0a7f19e2-bba6-4d7e-a3e0-2907773067ac",
+      "gitHead": "1fe92ff7c88e132360a452d04395491d30ea3939",
+      "sourceFingerprint": "sha256:b9d5be03b5b798ce889b1ec8517721118b5633d7da99bac06878f6e5a83b1a98"
+    },
+    "/openwiki/workflows/sync-import-export.md": {
+      "pageVersion": "sha256:b07fa80e41b0e65a547e2b624dfaf407609475040d4eb91fa494b391e528df80",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "0a7f19e2-bba6-4d7e-a3e0-2907773067ac",
+      "gitHead": "1fe92ff7c88e132360a452d04395491d30ea3939",
+      "sourceFingerprint": "sha256:b9d5be03b5b798ce889b1ec8517721118b5633d7da99bac06878f6e5a83b1a98"
+    }
+  }
+}

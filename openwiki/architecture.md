@@ -4,6 +4,29 @@ title: linkkeep-svc Architecture
 description: How the four domains (core, api, cli, sync) interact through a shared JSON-backed Store.
 resource: /linkkeep/__init__.py
 tags: [architecture, core, api, cli, sync]
+verified:
+  - by: openwiki/0.9.0
+    at: 2026-12-07T21:19:46.663Z
+sources:
+  - id: openwiki-source-f5715acba0b3952b2de14481
+    resource: repo://linkkeep/__init__.py
+  - id: openwiki-source-01a7c89607c91e477e3d0204
+    resource: repo://linkkeep/api/deps.py
+  - id: openwiki-source-55669d908fc4066add253a2c
+    resource: repo://linkkeep/cli/commands.py
+  - id: openwiki-source-e466342d4d62ff6a08d8b1ce
+    resource: repo://linkkeep/cli/main.py
+  - id: openwiki-source-15f5c3c3f48f6c28d3523804
+    resource: repo://linkkeep/core/models.py
+  - id: openwiki-source-b953bc233bb1a125beed5f1a
+    resource: repo://linkkeep/core/store.py
+  - id: openwiki-source-25b341ad09159a35b9816d97
+    resource: repo://linkkeep/sync/dedup.py
+  - id: openwiki-source-3b230906dcdb5ec455229914
+    resource: repo://linkkeep/sync/exporter.py
+  - id: openwiki-source-b881e990318f9161a3f1e489
+    resource: repo://linkkeep/sync/importer.py
+generated: { by: "openwiki/0.9.0", at: "2026-12-07T21:19:46.663Z" }
 ---
 
 # Architecture
@@ -12,24 +35,19 @@ tags: [architecture, core, api, cli, sync]
 
 linkkeep-svc follows a **layered domain architecture** with four packages, each owning a distinct concern. Three interface domains (api, cli, sync) sit on top of a shared core domain that owns the data model and persistence.
 
-```
-                    ┌─────────────────────────────────────────┐
-                    │              linkkeep.core               │
-                    │  Bookmark (dataclass)  ·  Store (JSON)  │
-                    │  tag normalize / counts / top_tags      │
-                    └───────────────────┬─────────────────────┘
-                                        │
-              ┌─────────────────────────┼─────────────────────────┐
-              │                         │                         │
-     ┌────────┴────────┐    ┌──────────┴──────────┐    ┌────────┴────────┐
-     │  linkkeep.api   │    │   linkkeep.cli      │    │  linkkeep.sync  │
-     │  FastAPI REST   │    │   argparse CLI      │    │  export/import  │
-     │  CRUD + tags    │    │   8 subcommands     │    │  dedup by URL   │
-     └─────────────────┘    └──────────┬──────────┘    └─────────────────┘
-                                       │
-                                       └──────► (cli imports sync.exporter
-                                                and sync.importer for its
-                                                export / import subcommands)
+<!-- openwiki: mermaid parse failed and this diagram was converted to a text fence so it does not break rendering. Fix the diagram source and restore the mermaid fence. Parser error: Heuristic: an unescaped angle bracket inside a label breaks rendering; rephrase the label. -->
+```text
+flowchart TD
+    core["linkkeep.core<br/>Bookmark dataclass · Store (JSON)<br/>tag normalize / counts / top_tags"]
+
+    api["linkkeep.api<br/>FastAPI REST<br/>CRUD + tags"]
+    cli["linkkeep.cli<br/>argparse CLI<br/>7 subcommands"]
+    sync["linkkeep.sync<br/>export/import<br/>dedup by URL"]
+
+    core --> api
+    core --> cli
+    core --> sync
+    cli -->|"export / import subcommands delegate"| sync
 ```
 
 ## Dependency Rules
@@ -103,7 +121,8 @@ linkkeep/
 ├── cli/
 │   ├── __init__.py
 │   ├── commands.py      # cmd_add, cmd_list, cmd_remove, cmd_count,
-│   │                    #   cmd_export, cmd_import, cmd_top_tags
+│   │                    #   cmd_export, cmd_import, cmd_top_tags,
+│   │                    #   cmd_tag_overlap
 │   └── main.py          # argparse parser + main() entry point
 └── sync/
     ├── __init__.py
