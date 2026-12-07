@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:b07fa80e41b0e65a547e2b624dfaf407609475040d4eb91fa494b391e528df80",
+  "claims": [
+    {
+      "id": "claim_357f1b1de4ec488bad3ca157fbd3fb58",
+      "statement": "cmd_export loads bookmarks via Store.load and selects exporter by args.format: markdown routes to export_to_markdown, otherwise to export_to_json; it prints the exported count and path and never mutates the Store.",
+      "evidence": [
+        {
+          "resource": "repo://linkkeep/cli/commands.py#L36-L42",
+          "version": "repo-lines-v1:sha256:91f03e9ba99f09081ff66833102be2ef0a4536c1ebd191b685bb9f38d2e2642f:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGRjNTU4Y2U4MDBkNmM2ZDgwODA2YTU1MGM4YjYxMjAzZTU4ZDRhMjY0YjNiMmY1Y2Q5Yjc4NjFmMjA1ZmRhZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWZlM2E5ZWYxOGVmNDM2NDYyYjVhNzgyNDk3OTUxZmMyNzk4MTIxZWVkNGQxYjBjOGQ3NTc5OTdiNWJmOGY5YSJ9"
+        },
+        {
+          "resource": "repo://linkkeep/cli/main.py#L40-L43",
+          "version": "repo-lines-v1:sha256:b1e3ec6078bf580fceedb771d608237c11359652ac125264e2efe3949f0e299d:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGIxMTcxMmU0NjA3Mzc4YjIxMGFkOTlkY2IyZjEwYzhiMmNiMTIxMmZkYjg3N2JlMTc4ZDI3NWE3ZmE4NGJkNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDdkOWQyNmRhMzAyNDFmZDAxMmE0YmE5NTMyNjlmMzIwODEzYTBhZGQ1NjUxZWU3MTRjYzhlMzk3NDE1ZTdjMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzgwOTAxZDZlZTg5M2I5OWUxODdlZDIxOTY1NTE3NjZhYWFhOGE0M2ZmNDc2NjI3YjAwYmI5ZmZkMDQ3ZjJiZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDlmY2Y1ODRiMWI4M2QzZTFmMDA0YmYxMjdkMzMxNTY5NTJmMTk5MjY3ZmI1MmE2MzU4ZTAzZGJjODI0ZjM0OSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_220e7899e34346dc8d25ba857f142b1f",
+      "statement": "export_to_json writes a JSON array of Bookmark.to_dict entries (id, url, title, tags, created_at) with ensure_ascii=False and indent=2, matching the Store on-disk format so the file is directly consumable by the importer.",
+      "evidence": [
+        {
+          "resource": "repo://linkkeep/core/store.py#L22-L24",
+          "version": "repo-lines-v1:sha256:ab14b6254a4e03377b4d97160c938e8a22027018ea5f75a36e28c78997b4a619:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGVhMTEwZTdiMWMyYTFmYTMzODI1OTVmNTdlYzVjYjUyM2U0OTQ2MWQzNWExNDBjNDMyYzIxMTZmOGJmNTI3MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTAwNmE0YmE4NjkwZmY0MTkzYzY5NDNkMTUwYzVmYzI1OGU2MWNiMWZhYjk3NDBkZDJlNTNmMTYzODdiOWUzNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmJiOTE1M2FhMmQ1ZGQ0MmM4NzgxOTk5ZjUzYWI2MTkwZjcwZjVkMjg2OWZkOTg2MGU0NzFmZjBmNzliMGNlNSJ9"
+        },
+        {
+          "resource": "repo://linkkeep/sync/exporter.py#L22-L30",
+          "version": "repo-lines-v1:sha256:1d76855127bb2c8166de0e13b9965ac19639dd9973584a0842911c61f08be375:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODdjZWU1NWE1MDRhZGZlM2I0NjM0MjFiY2QxMGZhMjJlZjhhMmUwOWJhYTFhZGFhMjUwNmQzMzVmOTRiOGQxZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTAzM2M4YjNjZTVhODcyYWY5NTRiOTMyYjdhMDlmYjk3ZTEyZjI5OGU1ZmQ2MzY3MTk0Y2U4MWY5ZGY0MGM5NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWU1NDAwNDBjNGU1MzU0ZjUxMmNlNTcwZTk5NDA1NzQ5YzNlYzQxYmIwYjEzYmUxOGY1ZGQ0NGU1OWY3NGIzMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzkyMDI1MmNiZmM1MzRhYjBmNDU1MGUzYWQ3MTkyMjQwZTM3ZDExNzBkNzg0YTg2MGFlMTIxM2Q1NGVmZWZmMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5622bb4471324ec891ede6e118081585",
+      "statement": "export_to_markdown groups bookmarks under each of their tags, emits tag headings in sorted (alphabetical) order, appends untagged bookmarks under a literal (无标签) heading only when untagged bookmarks exist, and renders each entry as a Markdown link using title or url as the label.",
+      "evidence": [
+        {
+          "resource": "repo://linkkeep/sync/exporter.py#L32-L56",
+          "version": "repo-lines-v1:sha256:102a04d7e0d3775e5c106f95ad58718559cf58a4b2c09b0a7b724c81533beb51:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjZTExNWU2M2ZjYjgzYTE1OTYxMDgzYjkzYzg2MmJmMzc2NjljOTJmNmJlYzA3MjI0YTAyNThkZWY0NTUxMjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlMDFkZTA0ZGY3MmMzMGRjZTk5MWU3M2E0MTQ5NDYxNjM4MTcxZDQwNGRlZjlmZWFjZTZlYWIyZGExNDcxOGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhMmY1OWNhNjEyNGJmZDljZDEwZjNhOTRkMjQxZjlmYmVkMGI5Mzk0YWJlYmM3NGJlNDY0MzM3NDgwMTQxYmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_725d7391b9004df9a87a0fd291d91667",
+      "statement": "The import path flows cli.main -> cmd_import -> import_from_json, which reads/validates JSON, loads the existing Store, deduplicates incoming against existing, reassigns IDs, saves existing+fresh, and returns the fresh count.",
+      "evidence": [
+        {
+          "resource": "repo://linkkeep/cli/commands.py#L44-L47",
+          "version": "repo-lines-v1:sha256:f7dfe940f24bbd0cd63333882007d75a30cbf8990d3aed4e7277560bd89ec358:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODIyODA5YjE3MTA5ZTQzMDVhZTVkNDM0ZmY4MjIwZjUwOTBlNjcxMDMxZTM2ZDQ5NjM3OGQ4NDU5ZGJiYjFjNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWI4MGQ0YjZmYWZhMTk4ZjUwYzcxODEzN2MxMzYwZjgyMWU5OGU0MjA5MTM3NDc1NzdhODYxZjc3Yzk2NGJmYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjU1MzBlNjUzOWY2ZTJmMGRiMDgzOGUzODUxNDNhZGM4OTFkZTkzN2EzNTQ3NWJkMjA4NzE5ZWE0ZGE1YTEzZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjI4MDhhMDQwMTY1NTk0MTY4OTU1ZGUyZmY2MjM2Y2QwYjUzZmE1ZWVjNDU1M2JmMzcwY2Q5MDE3Y2EwNGMzZSJ9"
+        },
+        {
+          "resource": "repo://linkkeep/cli/main.py#L45-L47",
+          "version": "repo-lines-v1:sha256:9ddc89375017f18559af408676352d62ab40658413ba102ec52cfa9d65d1bc97:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTA4NTIzM2JkMDU5M2I2YTc5M2UxY2EyNjc4MzRhMDRhNGNiNTE3MmFmYzg3YTQxNmExN2VhZDczYzA1MjRiMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzZjOTRiOWExNDEyNjNiNmFiYjFmMjEwOGM0ZWYyMWY4MzYzZmNhOTNmOWVhNjA1NzdiMjE4OThhMjI2YzZmYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzRiNDYzZjFkM2VhYzA0YmJkZjU0MmY4OWI5NGJhMGJjODZiOTc5MWYxY2Y5YWU2Njc1ODYzOWM4YjdkMDExNiJ9"
+        },
+        {
+          "resource": "repo://linkkeep/sync/importer.py#L14-L29",
+          "version": "repo-lines-v1:sha256:8bf68a3b0663f740ec5fc4b13421632218a922b60a341dfe77a086fbc8dd6c4f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZmQ4NTk1MDU4ZGY2YzE2ZDc1NGJkYzlkNDIxODRkNzVmM2U3NGVjZjliMGEzNjZjODczODIzNGQ4MzczMGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0MDE3N2RkYzJlMGIxMjdjMDAwYTEyNzJiNjNjNTczZTEyNTYxNjRmMTEyYzJjNzI4ZDA5ZGJlNGU2NDI4NWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdjYjljYWNlZmUzOTUyY2UzNzgwMTBiNGViZmJiMmYwMzM1YTU0YmYyNDRiZWExMWFhMWNjZWU3ZDQ5MmY4ODYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_14c45378f4d54e3e90d624f1841844eb",
+      "statement": "import_from_json raises ValueError for any JSON item lacking a url field before constructing any Bookmark and before dedup, so a malformed import fails fast with no Store mutation.",
+      "evidence": [
+        {
+          "resource": "repo://linkkeep/sync/importer.py#L15-L18",
+          "version": "repo-lines-v1:sha256:ac522c352718bc8c57109dbdf8ca3e3310f856fe8b59837442ca389bee71e3fa:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2Q1ZjAxZmYxYTJiNjcyNGNmMGY2ZGMyYWY4YzI5ZjcxYzJkYTdiNmUxMzZmY2NhMzRhMDU5NDEyNTk0MDE2MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGJjYzg4YzcyYTk4Zjk2NDFiODE4MGFhM2M5MmNmZjUwOTMwOWJmNDI0YmQ4ZDRmY2ZlNjM1NTFiMDJiMzljZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWE4ZmYwM2EwMDA4OWMzZWY3ZjcwMjk4YzczOGRmNjllMmY5ZmQ4NmZiZGQwZTU3NjlkZGQ3ODAzMzE5MmM4ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWFlNWVmZDM1NmY3ZjM4ZGMwNjY2ODhlYjEwOTA1NTA0MjM0MTBlOWIzODhjOGUxMmQ1Y2MzZTE3YjIxNmVkYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1ef2bc067c71490c9c49f06b4846c519",
+      "statement": "normalize_url strips whitespace, strips a single trailing slash if present, and lowercases the whole string, so scheme, host, path, and query case are all folded and a trailing slash does not create a distinct URL.",
+      "evidence": [
+        {
+          "resource": "repo://linkkeep/sync/dedup.py#L8-L14",
+          "version": "repo-lines-v1:sha256:a7101504a2b78e02a09246b3c91e85a6d33ac9284fcdfa0a83ee1ea8b898d590:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmJjMGNiNWFiNzM5NjAwNmQxZWE3ODBlYTYyMDliYTEwZjJhY2ZjOTgyYTA3ZDNjOTg4ZTk2MzY3MGI5MTM1NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2ViZDljM2M2Njg0YzJiMmViNjQ0NTEwYTViMWJiOTc5MTE5YWIyYjAwYzA0NGUyZmJjYjljNmFjN2JmNGZjMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjUzZmY3Njk4ODNhNWE4MDQ1Y2ZjYzVlZjk4YzEyYTFjYTZiNTRlZDk5NDI4NmRhNzM0MDNlZjMyZGRlOThkNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d54114c35176471c90433755c7485416",
+      "statement": "dedup_by_url is existing-wins with no field merge: an incoming bookmark whose normalized URL already appears in existing is silently dropped and the existing entry is never overwritten; duplicates within the incoming batch collapse via seen_in_batch to the first occurrence.",
+      "evidence": [
+        {
+          "resource": "repo://linkkeep/sync/dedup.py#L17-L29",
+          "version": "repo-lines-v1:sha256:ee0c078e1c83c7cc3dfb986c7855d94f6331ebf786083d88ad8509f0a77cc98e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlMzExNzY2YzQ2MWEwNjk2MGVlYzIyYjEyYjYzMmM3MzJhZGI4YjY4YTM4YjRlODQ1ZDFkNDgxOWZlMTRmMGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMyOTYxZTAzNWMzZWNiOWE0ZWUxNWQxZDgzN2I0ZmRhNWU5NmM0YTliYzYyMDUxMzk0Y2UzNjJhMDY4YTcyOWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZmYjVmNTIwNzQzNDI1M2QzM2VkZDY3NGYwZTdjNWMyYzA1NTcyYmY2YWI5MWJjYzlmNWVhMzA5M2FiNDRlMDEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_81b642bfb54b42b0a3556ce2330cc6af",
+      "statement": "On import, incoming Bookmark IDs are discarded; fresh bookmarks get sequential IDs starting at store.next_id(existing) (max existing id + 1, default 0 + 1) incremented per entry, avoiding collisions with existing IDs and among fresh entries when merging from another device.",
+      "evidence": [
+        {
+          "resource": "repo://linkkeep/core/store.py#L26-L27",
+          "version": "repo-lines-v1:sha256:69594b3ad5f65af4cd7c4c0b182491a41f5cc19db0a79c3ca8f4fe0e48866449:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ5Y2Y3YzJlNzIxZjk1NDQ3ZGRjY2M0MWNlZjA5N2IzYmZhNDRjYmFmZDZkMTc3NmJlMzFmYWU5NmYxZmQwNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjg4M2I0ZGU1NTdiYzEzMWU1ZjhiZjhkZjRkZDNkNjliODg2NDU4MWEzZjk3ZTc0ZGU2MmY0NDY5YjEwMGY1MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODFiYzA4NzVjZDNlOGU0NDY4Y2M0NTI1YjQ4OTdlZjJiYjViMDUwMWY3NWNkN2IwMzhkZTNkZjgzY2ZlMTAwMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODQxZDI3NDA4NWI1ZTJlMTFhODQ1NzE0NzE4ZjZiMGYyYWIxNDA2ZWI4NDgwYTQ2MzRhYjFjNjBlY2M5NTcxMSJ9"
+        },
+        {
+          "resource": "repo://linkkeep/sync/importer.py#L23-L27",
+          "version": "repo-lines-v1:sha256:eb4142a4dc7631ae01f1c0006654a18f55a549b2ef7edef73b07669ba74986a7:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzgyN2IyM2Q5ODZmM2U0N2FiMTU4NDExNDQwN2NjMDI1MTYwOWMyOGNjZTlhOTBmNGI5ZDE1ZWQxMzRhOWY1MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTI5ZGVhMTE5YWQ4ZTY0ZjQxYjZiNDcxNTg2ZTRhNjIxYjU0NzhiZmQ0MThiODI2NGFjYzVjNDYxNzg0MTQxNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_384aa2ed42cd4368bea70703cb68ddad",
+      "statement": "tests/test_sync.py pins the sync flow: test_normalize_url_strips_slash_and_lowercases, test_dedup_by_url_skips_existing, test_export_to_json_round_trip, test_export_to_markdown_groups_by_tag, and test_import_from_json_dedup_and_merge verify normalization, dedup, export round-trip, markdown grouping, and the dedup+merge+ID-reassignment import outcome.",
+      "evidence": [
+        {
+          "resource": "repo://tests/test_sync.py",
+          "version": "repo-file-v1:sha256:28194ce06152994e43779cfb10536060adb2e7650cfa737bee4a52f04a473b39"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-07T21:19:46.663Z"
+  }
+}

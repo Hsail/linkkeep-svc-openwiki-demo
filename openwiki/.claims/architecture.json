@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:654622ee0064e65d297cbfd01dc789c3e1d5672cf1eeb13b76a86962f12be5e5",
+  "claims": [
+    {
+      "id": "claim_543a6c43552545fbacfea3cdd1d1777b",
+      "statement": "linkkeep-svc is organized into four packages: core (data model + JSON persistence), api (FastAPI REST), cli (argparse), and sync (export/import/dedup). The three interface domains api, cli, and sync all sit on top of the shared core domain, which owns the Bookmark dataclass and the Store.",
+      "evidence": [
+        {
+          "resource": "repo://linkkeep/__init__.py",
+          "version": "repo-file-v1:sha256:937c1b6879557540d993e6a4b5316f763e7c4538cebac82fcc4a722aa142c73e"
+        },
+        {
+          "resource": "repo://linkkeep/core/models.py",
+          "version": "repo-file-v1:sha256:00ddc2e3fd1eae27e875caa9ba39b7c4569206974b25f8d8d0c8de68ff849f48"
+        },
+        {
+          "resource": "repo://linkkeep/core/store.py",
+          "version": "repo-file-v1:sha256:c1d45b2eab4cb92a480fddbc7dc13a5041990859bfc18d9bc6206923d111d3b8"
+        }
+      ]
+    },
+    {
+      "id": "claim_b49f22794ab746069846285ee37c0199",
+      "statement": "The dependency graph is acyclic and follows strict rules: core depends on nothing project-internal (stdlib only); api depends on core plus fastapi/pydantic; cli depends on core and sync; sync depends on core only. api does not import cli or sync, and sync does not import cli or api.",
+      "evidence": [
+        {
+          "resource": "repo://linkkeep/api/deps.py#L1-L3",
+          "version": "repo-lines-v1:sha256:d613e806c03e8c82f5ec2139457e208f699205daee8f4f7752920a6ec0fba130:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjc2MGY5M2JjOTM2YjE2NTZhOWIxZjAyMjdmNjE3ZGYxMjAwNzdlZWU4ODM2ZDVlODRkMGRmNGFlYWYzZmUzOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTZmNGIzMDUzODY3MTc2ODQ0NDJiY2IzNTAzMGE2MTBlOGE5ZmRhYmUxYTVjYmMzZGU2OWE4MmU5ZGVkMTU4NSJ9"
+        },
+        {
+          "resource": "repo://linkkeep/cli/commands.py#L1-L11",
+          "version": "repo-lines-v1:sha256:0f721fe7fb063dea56b85f6ada9f14a945a28be3adb311504c83bb7af6538f63:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiY2E3YWY1OTA3ZTJiOGI0Zjk1YTM3MDQyMmZkYTRjNTMyODM2MzVkMTQ2MDhhMzFmNWJjMTU0NTQwZjkyYzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMyMjQ4NGYyMWZhODVkZTU1NTdlMjVjMWQwNWY2MmZmNGFkZTEwMmViOGU3N2Q0OGFlZTAzYWE0MjJiYzE3MGEifQ"
+        },
+        {
+          "resource": "repo://linkkeep/core/store.py#L1-L5",
+          "version": "repo-lines-v1:sha256:4fc5022ed608988054073fd157068b4e35a12d5d46ceecfcbb0f26dfdaf3cf90:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzJiYTkwMmEyNDE0NjlmOTEyZjFjNGM0NWQ4ZmZmMzhhYTcyNWFjZjYyNzhhYzZhZjczNTU5YzU2Nzc0ZDhmOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTM4MDdlNWE2YWIwYzA4NTdhMDVhYzE0YjBkYjA4ZjRmNjgyNmQ2ZjY3MGJmOGE5NmQ3ZjMwYzQ0MzNjYTVkYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjc0OTM3MWQ5ODQzYmVkM2FjZTBjNTQ3MGE4YTY3ZmMwM2Q0NmNiZDUyZTY3YTFhNjhmMTBlN2NkMTRlNDJlOCJ9"
+        },
+        {
+          "resource": "repo://linkkeep/sync/importer.py#L1-L8",
+          "version": "repo-lines-v1:sha256:ec508f8540ea6f7e1e54d2a50ec73ded9b7d8c6a2801b266d821be79ec4b9cdd:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzYxNDM5ZWFmZDYwZjY2NTU3MjY1NGZhMmVkMmVhMjJiNzVhOGU1NjM3MDNhNzM4NjMzNzQ3NGY2Y2Y0YjQyYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDUzZjM4NDhkODUxYzFiZDJiNTI1ZTFkNDgzOWJmMzZhOGYyMGQxMGQzY2MzYjYwOWE1NDY4MDk4YjkzZGZlZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_cb71ffded2d848519c9254a204b849b6",
+      "statement": "The Bookmark dataclass in core/models.py is the canonical bookmark shape with fields id (int, required), url (str, required), title (str, default \"\"), tags (List[str], default []), and created_at (str, defaulting to UTC ISO now via datetime.now(timezone.utc).isoformat()). It provides to_dict()/from_dict() for JSON serialization.",
+      "evidence": [
+        {
+          "resource": "repo://linkkeep/core/models.py#L6-L20",
+          "version": "repo-lines-v1:sha256:77df34458b0ed0fd1e89d08220d68f7f05fc8a8d842136dde8388c83313c2679:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyMGI0NTNmNWUwYzkyZDVmNmMyNTFhNWVhMTk2MGQ3MmYzYmQwNzk1NmFlODU3ZGEyMGUzMWE4OGM1NTk2OWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1OGY1ODdkMzZkZTQ3ZDMzMGJkMjY4NTM0ZTE4MTg3NTEyYzdhYjAwNTkyZGUzNWFmNDI0ZGM2ODI0ZTkwZjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjljMmQ1N2FmOTEwODZjMjBiZmMzODUxZWVkMThlZTI2ODljOTdhMTdiOGE5NDBkYmViMmRhNWYxNDc5ZGYxN2MifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_173fcf03773d4ca6825b7a3e8a4b33d7",
+      "statement": "Store is the single persistence abstraction shared by all three interface domains. It resolves its data directory from the LINKKEEP_HOME env var (default ~/.linkkeep/) via _home(), reads/writes bookmarks.json as a JSON array, and lazily creates the parent directory plus an empty [] file in _ensure() when missing.",
+      "evidence": [
+        {
+          "resource": "repo://linkkeep/core/store.py#L8-L26",
+          "version": "repo-lines-v1:sha256:f7cadad30bd2932011545c233cfec806ef64b5a6f3ac47b84b25da26cdf2c43c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkOWNmN2MyZTcyMWY5NTQ0N2RkY2NjNDFjZWYwOTdiM2JmYTQ0Y2JhZmQ2ZDE3NzZiZTMxZmFlOTZmMWZkMDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZjODEwMjJmMzU0ZTM1MjNhZmMxMjkwNmZmY2EzYTFlMjA1M2Q2Yjc0OGQ3MWE3OWVlZjU2YzVmODNhODFjMzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZjODhmOGU5NjhiN2U3YzUxYWY3YzU1MmYwNmI4MjAwMTQwOWNlZjExMDg3NDE1NDZmMTVkZWJkZjBjYzQ4MjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_af81af7703a347488340f41573f32742",
+      "statement": "Every Store mutating operation (add, remove, clear) is a full load -> modify -> save cycle with no in-memory caching; next_id returns max(existing ids)+1 (1 when empty); clear saves [].",
+      "evidence": [
+        {
+          "resource": "repo://linkkeep/core/store.py#L37-L64",
+          "version": "repo-lines-v1:sha256:d6518565a404f41c5581090aecd6fc58b9637b4d1f713080c11904cef4fb1cba:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwMzNkYWM2ODY5MzgxYzdlZjZlNTRhYWRkNmQ2Y2ViNGRlY2RjZDFlYzNkNGFkYjQ2MTVjNGNhNGM5M2UxNWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyYjI2NWI4ZDM0NjQxYTJjZTgyODA2NTk5ZmY1YjRmZGQ5YTg1MGZiZjIzNThlYmJlMWM4MDNlYjYxOTU5YzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViNWI3YTVmYTliZDhmNWMyNDE4ZjIzMGYzYjlmMmRmZWYyNTU5NzMzOTRkY2E3YTY4ZmU5ZWUxYWFlYjY3MDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c7562ac081274298bdd5aab788904a8b",
+      "statement": "The API layer exposes Store via get_store() in api/deps.py, which lazily builds a module-level _store_singleton on first call and reuses it afterward; reset_store_singleton() clears the singleton to None so the next get_store() rebuilds it, used for test isolation.",
+      "evidence": [
+        {
+          "resource": "repo://linkkeep/api/deps.py#L1-L18",
+          "version": "repo-lines-v1:sha256:a7c7c0cc363b17d8ec906202fe464a73fabf0d53a569803cfd44e82d59f4faf3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3NjBmOTNiYzkzNmIxNjU2YTliMWYwMjI3ZjYxN2RmMTIwMDc3ZWVlODgzNmQ1ZTg0ZDBkZjRhZWFmM2ZlMzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjODBhMjM3ZTc4MGY2OTgyNGIzZGU2MzBjN2I5ZjVmN2JjNGJhMGM5NzIzYTQ0NDRmODVmMzI2OTk1MjM1OTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b71eba08fcab4b5a8c4521aaf01ece02",
+      "statement": "CLI dispatch in cli/main.py builds an argparse parser with one subparser per subcommand (add, list, remove, count, export, import, tag-overlap = 7 subparsers); each subparser sets func to a handler in commands.py, and main() creates a Store() and calls args.func(store, args).",
+      "evidence": [
+        {
+          "resource": "repo://linkkeep/cli/main.py#L8-L56",
+          "version": "repo-lines-v1:sha256:52dfcb8137a267690099271dc28ae4d79a61d55d9b57a6eb47a05e335409864d:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4ZTk5MjMyY2QzYTMwOWY1MGNiZDZmNjYyMTI3ZWVhYWZjZTFmNzM2MjkyZGVmYjExM2Q5ODFhMjBjN2Q4NTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ4ZDFjNWY2M2VlNzZlOWZkNzQ4ZjAzZjE3NTRmZDcwYjBkZTAwYzc0MWYzYTYxMDMwMzFhOTYwOGFiODkyNDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2e384ad7e88b4e7a9c448a059ec7c10f",
+      "statement": "The CLI's export and import subcommands delegate to sync: cmd_export calls sync.exporter.export_to_json/export_to_markdown and cmd_import calls sync.importer.import_from_json, which is the only cli->sync dependency edge.",
+      "evidence": [
+        {
+          "resource": "repo://linkkeep/cli/commands.py#L37-L48",
+          "version": "repo-lines-v1:sha256:960cc2fa7c77ba0db5af05251858ed3cec18a0216c62dc6e13eda50a0e040fb4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5YWMxNDRjNmFlODA3MzUxMGM2ODJiOTdjYWQ4NDMzNjM0NTdhMjZkMjdlZjA2YTE1ZTU2YjUxYWUxYTA1MDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5YzcxNDk3Y2ZjODJlNmZlMGZmZmYwYjA2MjM2NWVmNDk3MTUzODhhNjU0N2I5N2ExMzAwZjdlZWEyOGYwMmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlMzM1ZjAwZWMzZjlkNmE2MTRkMjk5Y2RjZGQ0MjBiZGRkM2YxM2IwNDM2ZDlkYjFjNzE3MjE2NGJlMWQwOTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2MzI0YjVhYWNiNTg4YTUxODVlMzdjOGMzYjJmOWNiZjVhMTc0MmRlODgzYWJhOWViZGI1ZmZjYjNiOWU5ZDQifQ"
+        },
+        {
+          "resource": "repo://linkkeep/sync/importer.py#L10-L29",
+          "version": "repo-lines-v1:sha256:b3175e5e3cdb1e94aa2eb701d834cc18e48bbc665bdab759ba40735374cbd1ab:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjYzJkZjYyOGJjYzI4YjA1ZmU5N2U4Y2NjZWIyZmY0N2ZlNGYzYzgwNGJhZTE1OGYzYjY4NDkwOTU2ZTI5MDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0MDE3N2RkYzJlMGIxMjdjMDAwYTEyNzJiNjNjNTczZTEyNTYxNjRmMTEyYzJjNzI4ZDA5ZGJlNGU2NDI4NWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEzOWYxYzYzOWMzMDRlMzgyYzUwODJhYTJiOTM1MmIwZTYyOTllZDkxODUyNzJlMTdjNzk4ZmY5ODgwMWE3OWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ea9119568f8a4cfca981905d46ba649e",
+      "statement": "sync/importer.import_from_json reads a JSON file, raises ValueError for any item missing a url field, deduplicates incoming bookmarks against the existing Store by normalized URL, reassigns sequential IDs starting from Store.next_id(existing), saves the merged list, and returns the count of newly added bookmarks.",
+      "evidence": [
+        {
+          "resource": "repo://linkkeep/sync/importer.py#L10-L29",
+          "version": "repo-lines-v1:sha256:b3175e5e3cdb1e94aa2eb701d834cc18e48bbc665bdab759ba40735374cbd1ab:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjYzJkZjYyOGJjYzI4YjA1ZmU5N2U4Y2NjZWIyZmY0N2ZlNGYzYzgwNGJhZTE1OGYzYjY4NDkwOTU2ZTI5MDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0MDE3N2RkYzJlMGIxMjdjMDAwYTEyNzJiNjNjNTczZTEyNTYxNjRmMTEyYzJjNzI4ZDA5ZGJlNGU2NDI4NWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEzOWYxYzYzOWMzMDRlMzgyYzUwODJhYTJiOTM1MmIwZTYyOTllZDkxODUyNzJlMTdjNzk4ZmY5ODgwMWE3OWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_180b347ab30b49468edd8d217e452c0f",
+      "statement": "sync/dedup.normalize_url strips a trailing slash and lowercases the URL; dedup_by_url keeps existing bookmarks winning (incoming duplicates are dropped, not overwritten) and also deduplicates within the incoming batch; dedup_stats reports incoming/fresh/dropped counts for a pre-import preview.",
+      "evidence": [
+        {
+          "resource": "repo://linkkeep/sync/dedup.py#L6-L35",
+          "version": "repo-lines-v1:sha256:a53acb1f3edecce346d0b07f273984d3a7c0d99fc8c6080339b0d6d450883229:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyNmFiZmQxMWQyNGY4MWNkN2U2YTVhZTJlYzEzNzRjNmM3MTkwYTkwODJmMGVmMDgwZDMwMDRjYzZhMDI4MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5OWIzZmFhOGQzNTAyZTc3NjQ1MzM1OWNjYmQzNWEwOTkyZDg1ZTJmNjQ3Mzg0YzhiMzhkOGQwMTgwZWU2ODciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_491bd92f1feb4d68ac8fbc98dfa1fcf5",
+      "statement": "sync/exporter writes bookmarks to JSON (same format as Store's internal file) or grouped Markdown; the Markdown exporter groups by tag, sorts tags alphabetically, and places untagged bookmarks under a (无标签) section.",
+      "evidence": [
+        {
+          "resource": "repo://linkkeep/sync/exporter.py#L27-L56",
+          "version": "repo-lines-v1:sha256:53d344f3bbd5f2e6b3550cb883e767fdc6d57434d24a873f7834d046b2609407:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlMDFkZTA0ZGY3MmMzMGRjZTk5MWU3M2E0MTQ5NDYxNjM4MTcxZDQwNGRlZjlmZWFjZTZlYWIyZGExNDcxOGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlMDFkZTA0ZGY3MmMzMGRjZTk5MWU3M2E0MTQ5NDYxNjM4MTcxZDQwNGRlZjlmZWFjZTZlYWIyZGExNDcxOGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwNDUyYmM3MzUxYzAxYTdjNzliMzk5YzBmOGFmZWQ1NGY2MTg4ZDI4OTQ2ZDc3OTFhOGY5ZDM2MzczMjZiZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-07T21:19:46.663Z"
+  }
+}
